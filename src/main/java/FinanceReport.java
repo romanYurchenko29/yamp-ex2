@@ -9,12 +9,19 @@ class FinanceReport {
 
     // Конструктор
     public FinanceReport(Payment[] payments, String authorFullName, int reportDay, int reportMonth, int reportYear) {
-        // Глубокое копирование массива, чтобы исключить внешнее изменение
         this.payments = Arrays.copyOf(payments, payments.length);
         this.authorFullName = authorFullName;
         this.reportDay = reportDay;
         this.reportMonth = reportMonth;
         this.reportYear = reportYear;
+    }
+
+    public FinanceReport(FinanceReport other) {
+        this.payments = Arrays.copyOf(other.payments, other.payments.length);
+        this.authorFullName = other.authorFullName;
+        this.reportDay = other.reportDay;
+        this.reportMonth = other.reportMonth;
+        this.reportYear = other.reportYear;
     }
 
     // Получить количество платежей
